@@ -1,15 +1,22 @@
 #include <iostream>
-#include <stdexcept>
 #include "JsonService.h"
+#include "XmlService.h"
 
 int main() {
-    std::setlocale(LC_ALL, "rus");
+    setlocale(LC_ALL, "Russian");
 
     try {
+        std::cout << "=== Тест JSON-сервиса ===" << std::endl;
         JsonService js;
-        Weather w = js.getWeather("weather.json");
+        Weather w_json = js.getWeather("weather.json");
+        w_json.display();
 
-        w.display();
+        std::cout << std::endl;
+
+        std::cout << "=== Тест XML-сервиса ===" << std::endl;
+        XmlService xs;
+        Weather w_xml = xs.getWeather("weather.xml");
+        w_xml.display();
     }
     catch (const std::exception& e) {
         std::cerr << "Произошла ошибка: " << e.what() << std::endl;
